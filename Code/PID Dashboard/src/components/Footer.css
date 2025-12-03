@@ -1,0 +1,330 @@
+/* Footer.css - Enhanced Modern Design */
+.footer {
+  background: linear-gradient(135deg, #0c1418 0%, #1a252f 30%, #2c3e50 70%, #34495e 100%);
+  color: #ecf0f1;
+  margin-top: 50px;
+  border-top: 3px solid #3498db;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.4), 
+              0 -1px 3px rgba(52, 152, 219, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(52, 152, 219, 0.8) 50%, 
+    transparent 100%);
+  animation: footerGlow 4s ease-in-out infinite;
+}
+
+@keyframes footerGlow {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 30px;
+  position: relative;
+  z-index: 10;
+}
+
+.footer-left {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #3498db, #5dade2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.footer-logo:hover {
+  transform: translateY(-1px);
+  filter: drop-shadow(0 2px 4px rgba(52, 152, 219, 0.4));
+}
+
+.footer-logo svg {
+  width: 24px;
+  height: 24px;
+  color: #3498db;
+  filter: drop-shadow(0 2px 4px rgba(52, 152, 219, 0.3));
+  transition: all 0.3s ease;
+}
+
+.footer-logo:hover svg {
+  color: #5dade2;
+  transform: rotate(15deg) scale(1.1);
+}
+
+.footer-description {
+  font-size: 0.95rem;
+  color: #bdc3c7;
+  line-height: 1.6;
+  margin: 0;
+  padding: 15px 20px;
+  background: rgba(52, 152, 219, 0.05);
+  border-left: 3px solid rgba(52, 152, 219, 0.3);
+  border-radius: 0 8px 8px 0;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.footer-description:hover {
+  background: rgba(52, 152, 219, 0.1);
+  border-left-color: rgba(52, 152, 219, 0.5);
+  transform: translateX(5px);
+}
+
+.footer-section h4 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #3498db, #5dade2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0 0 20px 0;
+  padding-bottom: 12px;
+  border-bottom: 2px solid rgba(52, 152, 219, 0.4);
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.footer-section h4::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #3498db, #5dade2);
+  transition: width 0.4s ease;
+}
+
+.footer-section:hover h4::after {
+  width: 100%;
+}
+
+.footer-section ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-section li {
+  padding: 8px 0 8px 25px;
+  font-size: 0.9rem;
+  color: #bdc3c7;
+  position: relative;
+  transition: all 0.3s ease;
+  border-radius: 5px;
+}
+
+.footer-section li:hover {
+  color: #ecf0f1;
+  background: rgba(52, 152, 219, 0.1);
+  transform: translateX(5px);
+  padding-left: 30px;
+}
+
+.footer-section li:before {
+  content: "▶";
+  color: #3498db;
+  position: absolute;
+  left: 8px;
+  font-size: 0.7rem;
+  transition: all 0.3s ease;
+}
+
+.footer-section li:hover:before {
+  color: #5dade2;
+  transform: translateX(3px);
+}
+
+.status-indicators {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.status-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  background: radial-gradient(circle, #27ae60, #2ecc71);
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(46, 204, 113, 0.6),
+              inset 0 1px 2px rgba(255, 255, 255, 0.2);
+  animation: statusPulse 2s infinite;
+  position: relative;
+}
+
+.status-dot::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  border: 1px solid rgba(46, 204, 113, 0.4);
+  border-radius: 50%;
+  animation: statusRing 2s infinite;
+}
+
+@keyframes statusPulse {
+  0%, 100% { 
+    opacity: 1; 
+    transform: scale(1);
+  }
+  50% { 
+    opacity: 0.7; 
+    transform: scale(1.1);
+  }
+}
+
+@keyframes statusRing {
+  0% { 
+    transform: scale(1); 
+    opacity: 1; 
+  }
+  100% { 
+    transform: scale(2); 
+    opacity: 0; 
+  }
+}
+
+.version-info {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #95a5a6;
+  padding: 12px 18px;
+  background: linear-gradient(135deg, rgba(52, 152, 219, 0.15), rgba(52, 152, 219, 0.05));
+  border-radius: 20px;
+  border: 2px solid rgba(52, 152, 219, 0.3);
+  text-align: center;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2),
+              inset 0 1px 3px rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.version-info::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transition: left 0.5s ease;
+}
+
+.version-info:hover {
+  background: linear-gradient(135deg, rgba(52, 152, 219, 0.25), rgba(52, 152, 219, 0.1));
+  border-color: rgba(52, 152, 219, 0.5);
+  transform: translateY(-2px);
+  color: #bdc3c7;
+}
+
+.version-info:hover::before {
+  left: 100%;
+}
+
+.footer-bottom {
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.2));
+  padding: 20px 30px;
+  text-align: center;
+  border-top: 1px solid rgba(52, 152, 219, 0.3);
+  backdrop-filter: blur(10px);
+  position: relative;
+}
+
+.footer-bottom::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 20%;
+  right: 20%;
+  height: 1px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(52, 152, 219, 0.6) 50%, 
+    transparent 100%);
+}
+
+.footer-bottom p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #95a5a6;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.footer-bottom:hover p {
+  color: #bdc3c7;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 20px;
+  }
+  
+  .footer-section {
+    text-align: center;
+  }
+  
+  .footer-logo {
+    justify-content: center;
+  }
+  
+  .footer-bottom {
+    padding: 12px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer {
+    margin-top: 30px;
+  }
+  
+  .footer-content {
+    padding: 15px;
+    gap: 15px;
+  }
+  
+  .footer-bottom p {
+    font-size: 0.8rem;
+  }
+}

@@ -1,0 +1,15 @@
+/* MotorChart.css */
+.motor-chart {
+  background: #2a2a2a;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  border: 1px solid #404040;
+  height: 100%;
+  width: 100%;
+}
+
+.motor-chart canvas {
+  background: #1e1e1e !important;
+  border-radius: 8px;
+}
