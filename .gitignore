@@ -51,6 +51,7 @@ venv/
 *.swp
 *.swo
 *~
+.specstory/
 
 # OS generated files
 Thumbs.db
