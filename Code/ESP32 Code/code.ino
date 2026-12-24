@@ -18,6 +18,10 @@
 #include <Wire.h>
 #include <LiquidCrystal_I2C.h>
 
+// Wi-Fi and MQTT credentials. If this file is missing, copy secrets.example.h
+// to secrets.h and fill it in.
+#include "secrets.h"
+
 // LCD config (JHD162A + PCF8574 backpack)
 #ifndef LCD_ADDR
 #define LCD_ADDR 0x27  // common: 0x27 or 0x3F
@@ -37,12 +41,12 @@ SystemMode currentMode = IDLE;
 int lastPwmValue = 0; // Global variable to accurately track the last PWM value written
 
 // --- MQTT & WiFi Configuration ---
-const char* ssid = "Grinders"; // <<< YOUR WIFI SSID
-const char* password = "MyWifiPassword"; // <<< YOUR WIFI PASSWORD
-const char* mqtt_server = "a0066190.ala.asia-southeast1.emqxsl.com";
+const char* ssid = WIFI_SSID;
+const char* password = WIFI_PASSWORD;
+const char* mqtt_server = MQTT_SERVER;
 const int mqtt_port = 8883;
-const char* mqtt_user = "esp32-client";
-const char* mqtt_pass = "esp32-client";
+const char* mqtt_user = MQTT_USER;
+const char* mqtt_pass = MQTT_PASSWORD;
 
 const char* emqx_ca_cert = \
 "-----BEGIN CERTIFICATE-----\n" \

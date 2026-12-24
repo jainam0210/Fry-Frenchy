@@ -142,24 +142,26 @@ The hardware remains **unchanged** - we've added a sophisticated software layer 
    npm install
    ```
 
-3. **Start the Dashboard**:
+3. **Create `.env`** as described in [Configuration](#configuration).
+
+4. **Start the Dashboard**:
    ```bash
    npm start
    ```
    
-4. **Access the Dashboard**:
+5. **Access the Dashboard**:
    - Opens automatically at `http://localhost:3000`
 
 ### Configuration
 
-#### MQTT Settings (in `src/App.js`):
-```javascript
-const mqttClient = mqtt.connect('wss://a0066190.ala.asia-southeast1.emqxsl.com:8084/mqtt', {
-  username: 'shiv',
-  password: 'shiv',
-  protocol: 'wss'
-});
+#### MQTT Settings (in `.env`):
+```bash
+cp .env.example .env
 ```
+
+Set `REACT_APP_MQTT_URL`, `REACT_APP_MQTT_USERNAME` and `REACT_APP_MQTT_PASSWORD` in `.env`, then restart `npm start`. If any are missing, the dashboard shows an error naming them.
+
+`REACT_APP_` values are **not secret**: they are built into the JavaScript bundle and anyone who can open the dashboard can read them. Give the dashboard its own low-privilege MQTT account, never the ESP32's or an admin account. See [Configuring credentials](../../README.md#configuring-credentials) for the topics it needs.
 
 #### Power Model Calibration (in `ESP32_Code/code.ino`):
 
@@ -314,7 +316,7 @@ finalRPM = Math.min(calculatedRPM, maxRPM);
 ## 🐛 Troubleshooting
 
 ### Dashboard won't connect
-- Check MQTT broker URL and credentials
+- Check the MQTT broker URL and credentials in `.env`, then restart `npm start`
 - Verify ESP32 is online and publishing to `motor/status`
 - Check browser console for errors
 

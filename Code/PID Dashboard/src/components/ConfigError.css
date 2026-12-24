@@ -1,0 +1,21 @@
+.config-error {
+  max-width: 640px;
+  margin: 10vh auto;
+  padding: 24px 32px;
+  background: #2a1a1a;
+  border: 1px solid #ff6b6b;
+  border-radius: 8px;
+  color: #ffffff;
+  text-align: left;
+  line-height: 1.6;
+}
+
+.config-error h1 {
+  margin-bottom: 12px;
+  color: #ff6b6b;
+  font-size: 1.5rem;
+}
+
+.config-error ul {
+  margin: 12px 0 12px 24px;
+}

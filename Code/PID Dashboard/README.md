@@ -2,6 +2,18 @@
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
+## MQTT configuration
+
+Before starting the dashboard, create a git-ignored `.env` in this folder:
+
+```bash
+cp .env.example .env
+```
+
+Set `REACT_APP_MQTT_URL`, `REACT_APP_MQTT_USERNAME` and `REACT_APP_MQTT_PASSWORD`, then restart `npm start`. If any are missing, the dashboard shows an error naming them.
+
+`REACT_APP_` values are **not secret**: they are built into the JavaScript bundle and anyone who can open the dashboard can read them. Give the dashboard its own low-privilege MQTT account, never the ESP32's or an admin account. See [Configuring credentials](../../README.md#configuring-credentials) for the topics it needs.
+
 ## Available Scripts
 
 In the project directory, you can run:

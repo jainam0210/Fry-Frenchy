@@ -7,8 +7,17 @@ import MotorChart from './components/MotorChart';
 import Controls from './components/Controls';
 import Footer from './components/Footer';
 import AutotuneInfo from './components/AutotuneInfo';
+import ConfigError from './components/ConfigError';
 
-function App() {
+// CRA inlines these into the browser bundle at build time, so they are not secret.
+const mqttEnv = {
+  REACT_APP_MQTT_URL: process.env.REACT_APP_MQTT_URL,
+  REACT_APP_MQTT_USERNAME: process.env.REACT_APP_MQTT_USERNAME,
+  REACT_APP_MQTT_PASSWORD: process.env.REACT_APP_MQTT_PASSWORD
+};
+const missingMqttEnv = Object.keys(mqttEnv).filter((name) => !mqttEnv[name]?.trim());
+
+function Dashboard() {
   // State management
   const [connectionStatus, setConnectionStatus] = useState('disconnected');
   const [actualRPM, setActualRPM] = useState(0);
@@ -28,14 +37,13 @@ function App() {
   const mqttClient = useRef(null);
   const dataPointsLimit = 75; // Keep last 75 data points (15 seconds at 200ms interval)
 
-  // MQTT Configuration for your ESP32's EMQX broker
+  // MQTT configuration, read from .env (see .env.example)
   const mqttConfig = {
-    host: 'wss://a0066190.ala.asia-southeast1.emqxsl.com:8084/mqtt', // EMQX WebSocket Secure URL
+    host: mqttEnv.REACT_APP_MQTT_URL,
     options: {
-      username: 'dashboard-client',
-      password: 'dashboard-client',
+      username: mqttEnv.REACT_APP_MQTT_USERNAME,
+      password: mqttEnv.REACT_APP_MQTT_PASSWORD,
       clientId: `motor-dashboard-${Math.random().toString(16).substr(2, 8)}`,
-      rejectUnauthorized: false, // Allow self-signed certs if needed
       clean: true,
       reconnectPeriod: 2000,
       connectTimeout: 10000,
@@ -274,6 +282,13 @@ function App() {
       )}
     </div>
   );
+}
+
+function App() {
+  if (missingMqttEnv.length > 0) {
+    return <ConfigError missing={missingMqttEnv} />;
+  }
+  return <Dashboard />;
 }
 
 export default App;

@@ -57,3 +57,9 @@ venv/
 Thumbs.db
 ehthumbs.db
 Desktop.ini
+
+# Local credentials (commit only the .example files)
+.env
+.env.*
+!.env.example
+secrets.h

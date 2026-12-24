@@ -132,22 +132,46 @@ Some older directory READMEs and report excerpts describe different settings or 
 
 ## Prerequisites and running the existing software
 
+### Configuring credentials
+
+No credentials are stored in this repository. Create these git-ignored files from their examples before building:
+
+```bash
+cp "Code/ESP32 Code/secrets.example.h" "Code/ESP32 Code/secrets.h"
+cp "Code/PID Dashboard/.env.example" "Code/PID Dashboard/.env"
+cp "Code/Smart Fan Dashboard/.env.example" "Code/Smart Fan Dashboard/.env"
+```
+
+| File | Values to set |
+| --- | --- |
+| `Code/ESP32 Code/secrets.h` | `WIFI_SSID`, `WIFI_PASSWORD`, `MQTT_SERVER` (hostname only), `MQTT_USER`, `MQTT_PASSWORD` |
+| `.env` in each dashboard | `REACT_APP_MQTT_URL` (for example `wss://your-broker-hostname:8084/mqtt`), `REACT_APP_MQTT_USERNAME`, `REACT_APP_MQTT_PASSWORD` |
+
+Re-upload the sketch after changing `secrets.h`. Restart `npm start`, or rebuild, after changing `.env`. A dashboard with a missing value shows an error naming it instead of connecting. The calibration sketch uses no network and needs no credentials.
+
+**Use a separate MQTT account for the dashboards.** `REACT_APP_` values are **not secret**: they are built into the JavaScript bundle and anyone who can open the dashboard can read them. Give the dashboard its own low-privilege MQTT account, never the ESP32's or an admin account. On the broker, create two accounts and restrict each to the topics it needs:
+
+| Account | Subscribe | Publish |
+| --- | --- | --- |
+| ESP32 (`secrets.h`) | `motor/command/setpoint` | `motor/status`, `motor/autotune/result`, `motor/ack/setpoint` |
+| Dashboards (`.env`) | `motor/status`, `motor/autotune/result` | `motor/command/setpoint` |
+
+Even this restricted account can start the motor, so do not host a built dashboard where untrusted people can open it.
+
 ### Firmware compilation and upload
 
 Use an ESP32-compatible Arduino toolchain, a USB data cable and the existing hardware. The repository does not pin the Arduino-ESP32 core, board selection or library versions; compilation/upload has not been verified during this documentation review.
 
 1. Install the ESP32 board support in Arduino IDE and select the board/serial port matching the actual development board.
 2. Install the existing sketch dependencies: **PubSubClient** and a compatible **LiquidCrystal_I2C** library. `Arduino`, `WiFi`, `WiFiClientSecure` and `Wire` come from the ESP32 Arduino environment.
-3. Open [code.ino](Code/ESP32%20Code/code.ino). If the IDE requires a matching sketch directory name, copy it to a local `code/code.ino` sketch folder outside this repository. Verify/compile, then upload.
+3. Create `secrets.h` as described above, then open [code.ino](Code/ESP32%20Code/code.ino). If the IDE requires a matching sketch directory name, copy it to a local `code/code.ino` sketch folder outside this repository, together with your `secrets.h`. Verify/compile, then upload.
 4. Open Serial Monitor at **115200 baud**. Boot requires the configured Wi-Fi, NTP access and reachable authenticated MQTT broker.
-
-Network settings are hardcoded in the main sketch and PID dashboard; the smart fan dashboard supports `REACT_APP_MQTT_URL`, `REACT_APP_MQTT_USERNAME` and `REACT_APP_MQTT_PASSWORD`. A different network/broker requires a separately authorized configuration change; these instructions do not modify firmware or wiring.
 
 ### Dashboards
 
 Prerequisites: Node.js/npm compatible with `react-scripts` 5, a browser and access to the configured broker. Exact Node version is not pinned. The PID UI uses React 19; the smart fan UI uses React 18. Both use MQTT.js, Chart.js and react-chartjs-2.
 
-Run one dashboard from the repository root:
+Create the dashboard's `.env` as described above, then run one dashboard from the repository root:
 
 ```bash
 cd "Code/PID Dashboard"

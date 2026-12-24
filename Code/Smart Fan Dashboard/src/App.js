@@ -8,6 +8,15 @@ import EnergyPanel from './components/EnergyPanel';
 import StatusDisplay from './components/StatusDisplay';
 import AnalyticsChart from './components/AnalyticsChart';
 import ManualControl from './components/ManualControl';
+import ConfigError from './components/ConfigError';
+
+// CRA inlines these into the browser bundle at build time, so they are not secret.
+const mqttEnv = {
+  REACT_APP_MQTT_URL: process.env.REACT_APP_MQTT_URL,
+  REACT_APP_MQTT_USERNAME: process.env.REACT_APP_MQTT_USERNAME,
+  REACT_APP_MQTT_PASSWORD: process.env.REACT_APP_MQTT_PASSWORD
+};
+const missingMqttEnv = Object.keys(mqttEnv).filter((name) => !mqttEnv[name]?.trim());
 
 // Helper Functions (moved outside component to avoid re-creation)
 const calculateFeelsLike = (temp, hum) => {
@@ -84,7 +93,7 @@ const findMaxRPMForPower = (maxPowerWatts) => {
   return 0;
 };
 
-function App() {
+function Dashboard() {
   // MQTT Connection
   const [client, setClient] = useState(null);
   const [connected, setConnected] = useState(false);
@@ -132,14 +141,9 @@ function App() {
 
   // MQTT Connection
   useEffect(() => {
-    // Allow override via env vars; fallback to ESP32 firmware settings
-    const brokerUrl = process.env.REACT_APP_MQTT_URL || 'wss://a0066190.ala.asia-southeast1.emqxsl.com:8084/mqtt';
-    const brokerUser = process.env.REACT_APP_MQTT_USERNAME || 'esp32-client';
-    const brokerPass = process.env.REACT_APP_MQTT_PASSWORD || 'esp32-client';
-
-    const mqttClient = mqtt.connect(brokerUrl, {
-      username: brokerUser,
-      password: brokerPass,
+    const mqttClient = mqtt.connect(mqttEnv.REACT_APP_MQTT_URL, {
+      username: mqttEnv.REACT_APP_MQTT_USERNAME,
+      password: mqttEnv.REACT_APP_MQTT_PASSWORD,
       protocol: 'wss',
       reconnectPeriod: 3000,
       keepalive: 60,
@@ -351,6 +355,13 @@ function App() {
       </div>
     </div>
   );
+}
+
+function App() {
+  if (missingMqttEnv.length > 0) {
+    return <ConfigError missing={missingMqttEnv} />;
+  }
+  return <Dashboard />;
 }
 
 export default App;
